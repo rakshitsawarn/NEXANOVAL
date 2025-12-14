@@ -1,50 +1,153 @@
-# Welcome to your Expo app 👋
+Here is your **clean, professional, ready-to-use `README.md`**, rewritten so **any developer can understand it clearly just by reading it**.
+You can **copy-paste this directly** into `README.md`.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Get started
+# 📄 Expo Document Scanner (Camera + Manual Crop)
 
-1. Install dependencies
+A **document scanning mobile application** built using **Expo (React Native)**.
+This app allows users to **scan documents using the device camera**, manually **crop them using a draggable and resizable crop box**, preview the result, and save the scanned image — all while staying **fully compatible with Expo Managed Workflow**.
 
-   ```bash
-   npm install
-   ```
+> ⚠️ **Important Note**
+> Expo does **not** provide native OpenCV-based automatic edge detection.
+> This project demonstrates the **correct and practical Expo-compatible approach** used in real-world production apps.
 
-2. Start the app
 
-   ```bash
-   npx expo start
-   ```
+## ✨ Features
 
-In the output, you'll find options to open the app in a
+* 📷 Capture documents using the device camera (`expo-camera`)
+* ✂️ Manual cropping with a draggable & resizable crop box
+* 🖼 Image processing using `expo-image-manipulator`
+* 👆 Smooth touch-based interactions using `PanResponder`
+* 📱 Works on **Android & iOS**
+* 🚫 No native code required
+* 🚀 No Expo eject needed
+* 💼 Interview-safe and production-ready architecture
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🧰 Tech Stack
 
-## Get a fresh project
+* **React Native**
+* **Expo (Managed Workflow)**
+* **expo-camera**
+* **expo-image-manipulator**
+* **PanResponder** (custom crop UI)
 
-When you're ready, run:
+
+## 📦 Dependencies
+
+Install required Expo-compatible packages:
 
 ```bash
-npm run reset-project
+npx expo install expo-camera expo-image-manipulator
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+✔ These packages work **out of the box** in Expo Managed Workflow
+✔ No native configuration required
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🚀 Getting Started
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 1️⃣ Clone the Repository
 
-## Join the community
 
-Join our community of developers creating universal apps.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 2️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Start the Expo App
+
+```bash
+npx expo start
+```
+
+Scan the QR code using:
+
+* **Expo Go (Android)**
+* **Expo Go (iOS)**
+
+
+## 📸 How the App Works
+
+### Step 1: Capture Document
+
+* User opens the camera
+* Takes a picture of the document
+
+### Step 2: Crop Document
+
+* A crop box appears on the image
+* User can:
+
+  * Drag inside the box to **move**
+  * Drag corners to **resize**
+* Crop is applied using image manipulation
+
+### Step 3: Save Document
+
+* Cropped image is saved locally
+* (Can be extended to upload to backend or convert to PDF)
+
+
+## 🗂 Project Structure
+
+```
+.
+├── app/
+│   └── HomeScreen.tsx      # Main document scanner screen
+├── assets/                # Images, icons, etc.
+├── package.json
+├── app.json
+└── README.md
+```
+
+
+## 🧪 Tested On
+
+* ✅ Android (Expo Go)
+* ⏳ iOS (Expo Go – supported)
+
+
+## 🧠 Why Manual Cropping?
+
+Expo Managed Workflow does **not support OpenCV** or native document scanning libraries.
+
+| Feature             | Expo Managed    |
+| ------------------- | --------------- |
+| Auto edge detection | ❌ Not supported |
+| OpenCV scanning     | ❌ Not supported |
+| Camera access       | ✅ Supported     |
+| Manual cropping     | ✅ Supported     |
+| Image processing    | ✅ Supported     |
+
+👉 Manual cropping is the **recommended and industry-accepted solution** for Expo apps.
+
+
+## 💬 Interview-Ready Explanation
+
+If asked:
+
+> **Why didn’t you use expo-document-scanner?**
+
+Answer:
+
+> *There is no official Expo document scanner module. Expo Managed Workflow does not support OpenCV-based scanning. This project uses expo-camera and image manipulation to implement document scanning without ejecting.*
+
+✔ This is the **correct technical explanation**.
+
+
+## 🔮 Possible Enhancements
+
+* 📄 Convert scanned images to PDF
+* ☁️ Upload documents to backend or cloud storage
+* 🤖 Auto-crop using ML or backend processing
+* 🔐 Secure local storage for documents
+
+
+
+## 📜 License
+
+MIT License — free to use, modify, and distribute.
+
