@@ -115,7 +115,6 @@ export default function HomeScreen() {
     let newArea = { ...dragState.startBox };
 
     if (dragState.type === "move") {
-      // Move the entire box
       newArea.x = Math.max(
         0,
         Math.min(dragState.startBox.x + dx, maxWidth - dragState.startBox.width)
@@ -125,9 +124,8 @@ export default function HomeScreen() {
         Math.min(dragState.startBox.y + dy, maxHeight - dragState.startBox.height)
       );
     } else if (dragState.type === "corner") {
-      // Resize from a corner
       switch (dragState.corner) {
-        case "tl": // Top Left
+        case "tl": 
           newArea.x = Math.max(
             0,
             Math.min(
@@ -146,7 +144,7 @@ export default function HomeScreen() {
           newArea.height = dragState.startBox.height - (newArea.y - dragState.startBox.y);
           break;
 
-        case "tr": // Top Right
+        case "tr":
           newArea.y = Math.max(
             0,
             Math.min(
